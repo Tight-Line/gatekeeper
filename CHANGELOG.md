@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+- Built with Go 1.27.4 instead of 1.27.1. This fixes `GO-2026-6859` (`CVE-2026-97054`), a data race in the `net/http` HTTP/1 server where `http.MaxBytesReader` sets `Connection: close` without synchronization and can crash the process. gatekeeper limits request bodies with `io.LimitReader` rather than `MaxBytesReader`, so its own handlers do not hit the race, but `govulncheck` reports the affected `net/http` code as reachable from every server and client path and the gate stays red until the toolchain moves.
+- Bumped `step-security/harden-runner` from v2.21.1 to v2.23.0 across every workflow job. This is the action that enforces `egress-policy: block`.
+
+### Changed
+- Bumped the runtime base image of both images from `alpine:3.24.1` to `alpine:3.25.0`. Alpine 3.25 fetches packages from `cdn.alpinelinux.org` rather than `dl-cdn.alpinelinux.org`, so the image build workflows allow the new host instead.
+- Bumped Go dependencies: `miniredis/v2` 2.41.0, `gojq` 0.12.20, `prometheus/client_golang` 1.25.0, `go-redis/v9` 9.23.0, `golang.org/x/crypto` 0.60.0, and their `golang.org/x` transitive dependencies.
+- Bumped the remaining GitHub Actions (`setup-go`, `codecov-action`, `upload-artifact`, the Docker build actions, `setup-helm`, `chart-releaser-action`, `snyk/actions/golang`, `codeql-action/upload-sarif`) and moved CI to `golangci-lint` v2.15.0, since v2.13.2 cannot type-check against the Go 1.27.4 standard library.
+
 ## [0.3.0] - 2026-09-21
 
 ### Changed
