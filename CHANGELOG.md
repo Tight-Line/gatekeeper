@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-07
+
 ### Security
 - Built with Go 1.27.4 instead of 1.27.1. This fixes `GO-2026-6859` (`CVE-2026-97054`), a data race in the `net/http` HTTP/1 server where `http.MaxBytesReader` sets `Connection: close` without synchronization and can crash the process. gatekeeper limits request bodies with `io.LimitReader` rather than `MaxBytesReader`, so its own handlers do not hit the race, but `govulncheck` reports the affected `net/http` code as reachable from every server and client path and the gate stays red until the toolchain moves.
 - Bumped `step-security/harden-runner` from v2.21.1 to v2.23.0 across every workflow job. This is the action that enforces `egress-policy: block`.
