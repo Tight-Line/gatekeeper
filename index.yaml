@@ -2,6 +2,25 @@ apiVersion: v1
 entries:
   gatekeeper-relay:
   - apiVersion: v2
+    appVersion: 0.3.1
+    created: "2026-12-07T23:08:49.189741161Z"
+    description: Relay client for gatekeeper that enables webhook delivery to private
+      networks
+    digest: d7604c427b8e86f17e059f468b40f9f2645d0d07e125b9507ef1df6efbca88ed
+    keywords:
+    - webhook
+    - relay
+    - proxy
+    - private-network
+    maintainers:
+    - email: certs@example.com
+      name: Tight Line
+    name: gatekeeper-relay
+    type: application
+    urls:
+    - https://github.com/Tight-Line/gatekeeper/releases/download/gatekeeper-relay-0.3.1/gatekeeper-relay-0.3.1.tgz
+    version: 0.3.1
+  - apiVersion: v2
     appVersion: 0.3.0
     created: "2026-09-21T18:12:24.722750415Z"
     description: Relay client for gatekeeper that enables webhook delivery to private
@@ -515,6 +534,32 @@ entries:
     - https://github.com/Tight-Line/gatekeeper/releases/download/gatekeeper-relay-0.1.0/gatekeeper-relay-0.1.0.tgz
     version: 0.1.0
   gatekeeperd:
+  - apiVersion: v2
+    appVersion: 0.3.1
+    created: "2026-12-07T23:08:49.560264432Z"
+    dependencies:
+    - condition: redis.enabled,redis.bundled
+      name: valkey
+      repository: https://valkey.io/valkey-helm/
+      version: ~0.9
+    description: Webhook authentication proxy server for validating and forwarding
+      webhooks
+    digest: f8565803ef581551eba920154c3813c86ac6ee6e895fa504cee06ae4e8a3a481
+    keywords:
+    - webhook
+    - proxy
+    - authentication
+    - slack
+    - github
+    - relay
+    maintainers:
+    - email: certs@example.com
+      name: Tight Line
+    name: gatekeeperd
+    type: application
+    urls:
+    - https://github.com/Tight-Line/gatekeeper/releases/download/gatekeeperd-0.3.1/gatekeeperd-0.3.1.tgz
+    version: 0.3.1
   - apiVersion: v2
     appVersion: 0.3.0
     created: "2026-09-21T18:12:24.930874803Z"
@@ -1167,4 +1212,4 @@ entries:
     urls:
     - https://github.com/Tight-Line/gatekeeper/releases/download/gatekeeperd-0.1.0/gatekeeperd-0.1.0.tgz
     version: 0.1.0
-generated: "2026-09-21T18:12:24.93124139Z"
+generated: "2026-12-07T23:08:49.560463852Z"
